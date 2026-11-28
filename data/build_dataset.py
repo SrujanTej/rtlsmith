@@ -6,12 +6,14 @@ Steps
   3. dedup     remove exact and near-duplicate code (MinHash)
   4. compile   keep only code that compiles on its own with iverilog
   5. decontam  remove samples that copy text from the benchmarks we test on
-  6. save      cap each source, shuffle, split train/val, write JSONL
+  6. save      stop when each source reaches its cap, split train/val, write JSONL
+               (steps 4-6 run together in batches, in random order)
 
 Usage (on Kaggle, see notebooks/1_build_dataset.ipynb):
   python data/build_dataset.py --bench third_party/verilog-eval/dataset_spec-to-rtl benchmarks/usecase
 """
 import argparse
+import gc
 import hashlib
 import json
 import os
@@ -20,7 +22,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
-from multiprocessing import Pool
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +33,7 @@ from rtlsmith.verilog import compile_check, extract_code, strip_comments  # noqa
 MAX_CODE_CHARS = 6000      # longer samples don't fit in T4 memory during training
 MIN_SPEC_CHARS = 25
 MAX_SPEC_CHARS = 4000
+BATCH = 4000              # samples compile-checked per round
 
 
 # ----------------------------------------------------------------------------
@@ -202,34 +205,47 @@ def main():
 
     # 3: dedup
     samples = dedup(samples)
+    gc.collect()
 
-    # 4: compile (in parallel on all CPU cores)
-    with Pool(os.cpu_count()) as pool:
-        ok = pool.map(compiles, [s["code"] for s in samples], chunksize=64)
-    samples = [s for s, good in zip(samples, ok) if good]
-    print(f"compile filter: {len(ok)} -> {len(samples)}")
-
-    # 5: decontaminate
-    if args.bench:
-        check = build_contamination_check(args.bench)
-        kept = []
-        for s in samples:
-            reason = check(s)
-            if reason:
-                stats[f"removed/{reason}"] += 1
-            else:
-                kept.append(s)
-        print(f"decontamination: {len(samples)} -> {len(kept)}")
-        samples = kept
-
-    # 6: cap per source, shuffle, split, save
+    # 4 + 5 + 6: go through the samples in random order, in batches; keep a sample
+    # if it compiles and isn't copied from a benchmark, until each source's cap is
+    # full. Stopping early saves time: we never compile more than we need.
     caps = {k: int(v) for k, v in (c.split("=") for c in args.cap)}
+    check = build_contamination_check(args.bench) if args.bench else (lambda s: None)
     random.Random(42).shuffle(samples)
+    sources = {s["source"] for s in samples}
     per_source, final = Counter(), []
-    for s in samples:
-        if per_source[s["source"]] < caps.get(s["source"], 10 ** 9):
-            per_source[s["source"]] += 1
-            final.append(s)
+
+    def all_full():
+        return all(src in caps and per_source[src] >= caps[src] for src in sources)
+
+    # Threads, not processes: the real work runs inside iverilog (a separate
+    # program), and threads share memory instead of copying ~300k samples into
+    # every worker (that copying ran out of RAM on Kaggle).
+    workers = 2 * (os.cpu_count() or 2)
+    with ThreadPoolExecutor(workers) as pool:
+        for start in range(0, len(samples), BATCH):
+            batch = [s for s in samples[start:start + BATCH]
+                     if per_source[s["source"]] < caps.get(s["source"], 10 ** 9)]
+            ok = list(pool.map(compiles, [s["code"] for s in batch]))
+            for s, good in zip(batch, ok):
+                src = s["source"]
+                stats[f"{src}/compile_checked"] += 1
+                if not good:
+                    continue
+                stats[f"{src}/compiles"] += 1
+                reason = check(s)
+                if reason:
+                    stats[f"removed/{reason}"] += 1
+                elif per_source[src] < caps.get(src, 10 ** 9):
+                    per_source[src] += 1
+                    final.append(s)
+            print(f"checked {min(start + BATCH, len(samples))}/{len(samples)}  kept: "
+                  + ", ".join(f"{k}={v}" for k, v in sorted(per_source.items())), flush=True)
+            if all_full():
+                print("all sources reached their cap; stopping early")
+                break
+    del samples
     for name, n in per_source.items():
         stats[f"{name}/final"] = n
 
