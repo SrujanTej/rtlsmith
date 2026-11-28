@@ -1,0 +1,157 @@
+task_id,sample,bucket,code,detail,reason
+Prob001_zero,0,other compile error,n,process has no sensitivities,process has no sensitivities
+Prob002_m2014_q4i,0,other compile error,n,process has no sensitivities,process has no sensitivities
+Prob003_step_one,0,other compile error,n,process has no sensitivities,process has no sensitivities
+Prob004_vector2,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob005_notgate,0,pass,.,pass,pass
+Prob006_vectorr,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob007_wire,0,pass,.,pass,pass
+Prob008_m2014_q4h,0,pass,.,pass,pass
+Prob009_popcount3,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob010_mt2015_q4a,0,pass,.,pass,pass
+Prob011_norgate,0,pass,.,pass,pass
+Prob012_xnorgate,0,pass,.,pass,pass
+Prob013_m2014_q4e,0,pass,.,pass,pass
+Prob014_andgate,0,pass,.,pass,pass
+Prob015_vector1,0,pass,.,pass,pass
+Prob016_m2014_q4j,0,syntax error,S,syntax error,syntax error
+Prob017_mux2to1v,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob018_mux256to1,0,pass,.,pass,pass
+Prob019_m2014_q4f,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob020_mt2015_eq2,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob021_mux256to1v,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob022_mux2to1,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob023_vector100r,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob024_hadd,0,pass,.,pass,pass
+Prob025_reduction,0,pass,.,pass,pass
+Prob026_alwaysblock1,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob027_fadd,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob028_m2014_q4a,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob029_m2014_q4g,0,pass,.,pass,pass
+Prob030_popcount255,0,pass,.,pass,pass
+Prob031_dff,0,pass,.,pass,pass
+Prob032_vector0,0,other compile error,C,general compile error,general compile error
+Prob033_ece241_2014_q1c,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob034_dff8,0,syntax error,S,syntax error,syntax error
+Prob035_count1to10,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob036_ringer,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob037_review2015_count1k,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob038_count15,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob039_always_if,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob040_count10,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob041_dff8r,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob042_vector4,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob043_vector5,0,other compile error,C,general compile error,general compile error
+Prob044_vectorgates,0,pass,.,pass,pass
+Prob045_edgedetect2,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob046_dff8p,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob047_dff8ar,0,other compile error,C,general compile error,general compile error
+Prob048_m2014_q4c,0,other compile error,C,general compile error,general compile error
+Prob049_m2014_q4b,0,other compile error,C,general compile error,general compile error
+Prob050_kmap1,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob051_gates4,0,pass,.,pass,pass
+Prob052_gates100,0,other compile error,C,general compile error,general compile error
+Prob053_m2014_q4d,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob054_edgedetect,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob055_conditional,0,pass,.,pass,pass
+Prob056_ece241_2013_q7,0,pass,.,pass,pass
+Prob057_kmap2,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob058_alwaysblock2,0,other compile error,C,general compile error,general compile error
+Prob059_wire4,0,pass,.,pass,pass
+Prob060_m2014_q4k,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob061_2014_q4a,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob062_bugs_mux2,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob063_review2015_shiftcount,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob064_vector3,0,other compile error,C,general compile error,general compile error
+Prob065_7420,0,syntax error,S,syntax error,syntax error
+Prob066_edgecapture,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob067_countslow,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob068_countbcd,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob069_truthtable1,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob070_ece241_2013_q2,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob071_always_casez,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob072_thermostat,0,other compile error,p,unable to bind wire/reg,unable to bind wire/reg
+Prob073_dff16e,0,other compile error,C,general compile error,general compile error
+Prob074_ece241_2014_q4,0,syntax error,S,syntax error,syntax error
+Prob075_counter_2bc,0,pass,.,pass,pass
+Prob076_always_case,0,pass,.,pass,pass
+Prob077_wire_decl,0,syntax error,S,syntax error,syntax error
+Prob078_dualedge,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob079_fsm3onehot,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob080_timer,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob081_7458,0,pass,.,pass,pass
+Prob082_lfsr32,0,functional,T,timeout,timeout
+Prob083_mt2015_q4b,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob084_ece241_2013_q12,0,other compile error,C,general compile error,general compile error
+Prob085_shift4,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob086_lfsr5,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob087_gates,0,pass,.,pass,pass
+Prob088_ece241_2014_q5b,0,pass,.,pass,pass
+Prob089_ece241_2014_q5a,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob090_circuit1,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob091_2012_q2b,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob092_gatesv100,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob093_ece241_2014_q3,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob094_gatesv,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob095_review2015_fsmshift,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob096_review2015_fsmseq,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob097_mux9to1v,0,pass,.,pass,pass
+Prob098_circuit7,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob099_m2014_q6c,0,other compile error,p,unable to bind wire/reg,unable to bind wire/reg
+Prob100_fsm3comb,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob101_circuit4,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob102_circuit3,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob103_circuit2,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob104_mt2015_muxdff,0,other compile error,C,general compile error,general compile error
+Prob105_rotate100,0,syntax error,S,syntax error,syntax error
+Prob106_always_nolatches,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob107_fsm1s,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob108_rule90,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob109_fsm1,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob110_fsm2,0,other compile error,w,reg/wire declaration mismatch,reg/wire declaration mismatch
+Prob111_fsm2s,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob112_always_case2,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob113_2012_q1g,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob114_bugs_case,0,pass,.,pass,pass
+Prob115_shift18,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob116_m2014_q3,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob117_circuit9,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob118_history_shift,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob119_fsm3,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob120_fsm3s,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob121_2014_q3bfsm,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob122_kmap4,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob123_bugs_addsubz,0,pass,.,pass,pass
+Prob124_rule110,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob125_kmap3,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob126_circuit6,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob127_lemmings1,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob128_fsm_ps2,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob129_ece241_2013_q8,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob130_circuit5,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob131_mt2015_q4,0,syntax error,S,syntax error,syntax error
+Prob132_always_if2,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob133_2014_q3fsm,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob134_2014_q3c,0,syntax error,S,syntax error,syntax error
+Prob135_m2014_q6b,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob136_m2014_q6,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob137_fsm_serial,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob138_2012_q2fsm,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob139_2013_q2bfsm,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob140_fsm_hdlc,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob141_count_clock,0,other compile error,C,general compile error,general compile error
+Prob142_lemmings2,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob143_fsm_onehot,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob144_conwaylife,0,syntax error,S,syntax error,syntax error
+Prob145_circuit8,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob146_fsm_serialdata,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob147_circuit10,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob148_2013_q2afsm,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob149_ece241_2013_q4,0,syntax error,S,syntax error,syntax error
+Prob150_review2015_fsmonehot,0,syntax error,S,syntax error,syntax error
+Prob151_review2015_fsm,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob152_lemmings3,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob153_gshare,0,syntax error,S,syntax error,syntax error
+Prob154_fsm_ps2data,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+Prob155_lemmings4,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+Prob156_review2015_fancytimer,0,other compile error,C,general compile error,general compile error

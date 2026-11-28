@@ -1,0 +1,16 @@
+task_id,sample,bucket,code,detail,reason
+UC001_car_chime,0,pass,.,pass,pass
+UC002_seatbelt_reminder,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC003_traffic_light,0,syntax error,S,syntax error,syntax error
+UC004_vending_machine,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC005_button_debouncer,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC006_parking_counter,0,other compile error,C,general compile error,general compile error
+UC007_pwm_dimmer,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC008_uart_tx,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC009_door_lock,0,syntax error,S,syntax error,syntax error
+UC010_thermostat,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC011_sync_fifo,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC012_round_robin_arbiter,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC013_motion_light,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
+UC014_mini_alu,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC015_gray_counter,0,functional,r,reset issue (likely async vs sync),reset issue (likely async vs sync)
