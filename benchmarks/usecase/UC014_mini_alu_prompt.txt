@@ -1,0 +1,20 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  a (8 bits)
+ - input  b (8 bits)
+ - input  op (3 bits)
+ - output y (8 bits)
+ - output carry
+ - output zero
+
+Design the combinational ALU of a tiny 8-bit microcontroller. Inputs a, b
+(8 bits) and op (3 bits); outputs y (8 bits), carry and zero.
+  op=000: y = a + b, carry = carry out of the addition
+  op=001: y = a - b, carry = 1 if a < b (borrow), else 0
+  op=010: y = a & b      op=011: y = a | b
+  op=100: y = a ^ b      op=101: y = ~a
+  op=110: y = a << 1, carry = a[7]
+  op=111: y = a >> 1 (logical), carry = a[0]
+carry is 0 for ops 010-101. zero is 1 when y is 0.

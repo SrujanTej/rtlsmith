@@ -1,0 +1,20 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  start
+ - input  data (8 bits)
+ - output tx
+ - output busy
+
+Implement a UART transmitter (8 data bits, no parity, 1 stop bit) where
+every bit lasts exactly 4 clock cycles. The serial output tx is 1 when idle.
+When the transmitter is idle and start is 1 on a rising edge, it captures
+data and, on that same edge, sets busy to 1 and drives tx low for the start
+bit. Then it sends data[0] first through data[7], each for 4 cycles, then a
+stop bit (tx = 1) for 4 cycles. On the edge that ends the 4th cycle of the
+stop bit, busy returns to 0 and the transmitter is idle again (it can accept
+a new start on the following edge). start is ignored while busy. tx and busy
+are registered. Synchronous active-high reset makes it idle.

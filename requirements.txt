@@ -1,0 +1,14 @@
+# core (eval, data, tests) - no GPU needed
+datasets>=2.19
+datasketch>=1.6
+pandas
+pytest
+# model backends (install what you use)
+transformers>=4.45
+peft>=0.12
+bitsandbytes>=0.43
+accelerate
+openai>=1.40
+gradio>=4.40
+# training (Kaggle/Colab): pip install unsloth   (pulls trl/torch versions it needs)
+

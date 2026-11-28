@@ -1,0 +1,22 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  wr_en
+ - input  din (8 bits)
+ - input  rd_en
+ - output dout (8 bits)
+ - output count (4 bits)
+ - output full
+ - output empty
+
+Build an 8-entry, 8-bit-wide synchronous FIFO for buffering sensor bytes.
+On each rising edge, a write (wr_en = 1) stores din if the FIFO is not full,
+and a read (rd_en = 1) removes the oldest entry if the FIFO is not empty;
+both may happen in the same cycle (full/empty are judged before the edge).
+dout always shows the oldest stored entry (first-word fall-through); its
+value does not matter while the FIFO is empty. count is the number of stored
+entries (0..8), full is 1 when count is 8, empty is 1 when count is 0.
+Synchronous active-high reset empties the FIFO.

@@ -1,0 +1,17 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  button_raw
+ - output button_clean
+ - output press
+
+Mechanical push buttons bounce. Build a debouncer with a clean output
+button_clean (0 after reset) that only changes after the raw input
+button_raw has differed from button_clean on 3 consecutive rising clock
+edges; on the third such edge, button_clean takes the raw value. Any edge
+where button_raw equals button_clean restarts the count. Also produce
+press, a registered one-cycle pulse that is 1 in the cycle right after
+button_clean changes from 0 to 1. Synchronous active-high reset.

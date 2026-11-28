@@ -1,0 +1,17 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  engine_on
+ - input  seatbelt_on
+ - output beep
+
+A seatbelt reminder should not beep the instant the engine starts. Build a
+synchronous circuit (active-high synchronous reset) with a beep output that
+goes high once the condition "engine_on is 1 and seatbelt_on is 0" has been
+true on 4 consecutive rising clock edges, and stays high while the
+condition remains true. As soon as the condition is false on a rising edge,
+beep must go low on that edge and the 4-edge count starts over. beep is 0
+after reset.

@@ -1,0 +1,22 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  key (4 bits)
+ - input  key_valid
+ - output unlocked
+ - output alarm
+
+A keypad door lock opens with the code 3-1-4. key (4 bits) is the digit and
+key_valid is 1 for one cycle per key press; cycles with key_valid = 0 are
+ignored. Track progress through the code: a correct next digit advances; a
+wrong digit counts as a failed attempt and returns to the beginning, except
+that a wrong digit equal to 3 is taken as the first digit of a new attempt
+(it still counts as a failed attempt if it was entered at the second or third
+position). When the final 4 is entered, unlocked is 1 for exactly one cycle
+(registered) and the failure count clears. After 3 failed attempts since the
+last success or reset, alarm becomes 1 and stays 1 until reset, and all key
+presses are ignored while alarm is 1. A 3 entered as the first digit is never
+a failure. Synchronous active-high reset.

@@ -1,0 +1,16 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  temp (8 bits)
+ - input  setpoint (8 bits)
+ - output heater
+
+A room heater thermostat compares the measured temperature temp with the
+setpoint (both 8-bit unsigned; setpoint is always between 2 and 253). To
+avoid rapid switching it uses a hysteresis band of 2: on each rising edge
+the registered output heater turns on if temp < setpoint - 2, turns off if
+temp > setpoint + 2, and otherwise keeps its value. Synchronous active-high
+reset turns the heater off.

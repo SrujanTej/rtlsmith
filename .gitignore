@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+third_party/
+results/
+outputs/
+gguf/
+*.vcd
+.ipynb_checkpoints/

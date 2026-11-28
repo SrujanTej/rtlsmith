@@ -1,0 +1,19 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  car_in
+ - input  car_out
+ - output count (4 bits)
+ - output full
+ - output empty
+
+A parking garage has 10 spaces and two sensors that pulse for one cycle:
+car_in when a car enters and car_out when a car leaves. Keep the number of
+parked cars in count (0..10, synchronous active-high reset to 0). On each
+rising edge: if only car_in is 1 and the garage is not full, increment; if
+only car_out is 1 and the garage is not empty, decrement; if both are 1,
+count is unchanged. full is 1 when count is 10 and empty is 1 when count is
+0 (both combinational from count).

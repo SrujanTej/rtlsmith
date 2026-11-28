@@ -1,0 +1,14 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  enable
+ - output gray (4 bits)
+
+A rotary position encoder interface needs a 4-bit Gray-code counter. An
+internal binary count starts at 0 on synchronous active-high reset and
+increments (wrapping 15 -> 0) on each rising edge where enable is 1. The
+output gray is the Gray code of the current binary count
+(gray = count ^ (count >> 1)).

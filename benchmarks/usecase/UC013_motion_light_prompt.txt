@@ -1,0 +1,16 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  motion
+ - input  ambient_dark
+ - output light
+
+A corridor light turns on automatically. If motion is 1 while ambient_dark
+is 1 on a rising edge, the light must stay on for that cycle and the next 6
+cycles after it (7 cycles in total), and any further qualifying motion
+restarts this 7-cycle period. Motion during daylight (ambient_dark = 0) does
+nothing, but does not switch off a light that is already on. light is 0
+after the synchronous active-high reset.

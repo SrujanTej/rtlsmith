@@ -1,0 +1,21 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  ped
+ - output red
+ - output yellow
+ - output green
+
+Control a traffic light at a pedestrian crossing. Outputs red, yellow and
+green are one-hot (exactly one is 1). Use a synchronous, active-high reset
+that puts the light in GREEN. Let "time in state" be the number of rising
+edges since the state was entered (0 on the first cycle in a state).
+  - GREEN: go to YELLOW when the time in state reaches 4, or earlier if the
+    pedestrian button ped is 1 and the time in state is at least 1.
+  - YELLOW: go to RED when the time in state reaches 1 (yellow lasts 2 cycles).
+  - RED: go to GREEN when the time in state reaches 3 (red lasts 4 cycles).
+Transitions happen on the rising edge at which the condition holds; ped is
+ignored outside GREEN.

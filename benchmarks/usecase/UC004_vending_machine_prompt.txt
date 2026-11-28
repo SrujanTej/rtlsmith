@@ -1,0 +1,21 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  clk
+ - input  reset
+ - input  nickel
+ - input  dime
+ - output dispense
+ - output change
+ - output credit (5 bits)
+
+Build the controller of a vending machine that sells one item for 15 cents
+and accepts nickels (5 cents) and dimes (10 cents). Each clock cycle at most
+one coin pulse is processed: nickel or dime is 1 for one cycle when a coin
+is inserted (if both are 1 in the same cycle, count only the dime). The
+machine keeps the inserted amount in credit (in cents). On the rising edge
+where a coin brings the total to 15 cents or more, the machine sets dispense
+to 1 for exactly that next cycle, sets change to 1 for that cycle if the total
+was 20 cents (one nickel is returned), and resets credit to 0. All outputs
+are registered; synchronous active-high reset clears everything.

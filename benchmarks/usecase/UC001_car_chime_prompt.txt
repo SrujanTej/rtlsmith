@@ -1,0 +1,21 @@
+I would like you to implement a module named TopModule with the following
+interface. All input and output ports are one bit unless otherwise
+specified.
+
+ - input  engine_on
+ - input  seatbelt_on
+ - input  door_open
+ - input  trunk_open
+ - input  headlights_on
+ - input  key_in
+ - output chime
+ - output door_led
+
+Design the warning chime controller for a car's dashboard. The chime
+must sound (chime = 1) in any of these situations:
+  - the engine is running and the driver's seatbelt is not fastened;
+  - the engine is running and any door or the trunk is open;
+  - the engine is off, a door is open and the headlights are still on;
+  - the engine is off, a door is open and the key is still in the ignition.
+Separately, door_led must be on whenever any door or the trunk is open,
+regardless of the engine. The design is purely combinational.
