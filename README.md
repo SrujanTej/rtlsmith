@@ -37,7 +37,7 @@ spec ─► model ─► Verilog ─► iverilog compile ──errors──► b
 ```
 
 1. **Data** (`data/build_dataset.py`): RTLCoder, OriGen and OpenRTLSet. Only
-   code that compiles on its own is kept (only 54% of RTLCoder's does).
+   code that compiles on its own is kept (only 56% of RTLCoder's does).
    Duplicates are removed, and so is anything copied from the benchmarks: 340
    RTLCoder samples contained text from HDLBits, the source of VerilogEval.
 2. **Training** (`scripts/train.py`): QLoRA, rank 32, 1 epoch, loss on the
@@ -63,13 +63,16 @@ rtlsmith/       verilog.py (compile/simulate), benchmark.py (scoring),
                 generate.py (run a model), repair.py, prompts.py
 data/           build_dataset.py
 benchmarks/     UseCaseBench problems, testbench generator, checker
-scripts/        train.py, run_eval.py, compare.py, export_gguf.py
-notebooks/      1_build_dataset, 2_train, 3_evaluate (Kaggle/Colab)
+scripts/        train.py, run_eval.py, compare.py, failure_report.py, export_gguf.py
+notebooks/      0_baseline, 1_build_dataset, 2_train, 3_evaluate (Kaggle/Colab)
 app/            Gradio demo
 tests/          unit tests (no GPU needed)
 ```
 
 ## Running it
+
+**Baseline first:** `notebooks/0_baseline.ipynb` scores the untrained model in
+one Kaggle/Colab session (no token needed).
 
 **Training and evaluation:** run the notebooks in `notebooks/` on Kaggle,
 in order 1 → 2 → 3.

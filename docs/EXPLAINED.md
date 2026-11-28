@@ -23,7 +23,7 @@ own words, you can defend the project.
 | **QLoRA** instead of full fine-tuning | Full fine-tuning a 7B model needs ~100+ GB of GPU memory. QLoRA loads the model in 4-bit (~5 GB) and trains only small adapter matrices (~1% of the parameters), so it runs on a free T4. |
 | **Icarus Verilog (iverilog)** | Free, open-source simulator, and it is what VerilogEval uses, so my numbers are comparable to published ones. |
 | **Simulation instead of BLEU/word overlap** | Two pieces of code can look very different and both be correct, or look almost identical and one be wrong (`<` vs `<=`). Only running the circuit tells you. My old team project used word overlap; this is the main thing I fixed. |
-| **Compile filter on training data** | Only ~54% of RTLCoder's samples compile on their own. Training on broken code teaches broken code. |
+| **Compile filter on training data** | Only ~56% of RTLCoder's samples compile on their own. Training on broken code teaches broken code. |
 | **Decontamination** | Public datasets contain text copied from HDLBits, the website VerilogEval's problems come from. If the model trained on the test questions, a high score would mean nothing. I removed 340 such samples from RTLCoder alone. |
 | **My own benchmark (UseCaseBench)** | VerilogEval asks textbook questions. I wanted to test the actual goal: requirements written the way an engineer describes a product ("beep if the driver hasn't buckled up"). |
 | **Repair uses only compiler errors** | If I gave the model the testbench result, I would be leaking the answer. Compiler errors only describe the model's own code, so the repaired score is still fair. |

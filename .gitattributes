@@ -1,0 +1,5 @@
+# Store text files with Linux line endings, so scripts work on Kaggle/Colab
+# even when edited on Windows.
+* text=auto eol=lf
+*.png binary
+*.zip binary
