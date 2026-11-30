@@ -1,0 +1,89 @@
+{
+  "counts": {
+    "sync_spec": 13,
+    "async_used": 13,
+    "failed": 13,
+    "fixed": 2,
+    "still_failing": 11
+  },
+  "rows": [
+    {
+      "task_id": "UC002_seatbelt_reminder",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC003_traffic_light",
+      "before": "syntax error",
+      "after_sync_fix": "syntax error",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC004_vending_machine",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC005_button_debouncer",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC006_parking_counter",
+      "before": "general compile error",
+      "after_sync_fix": "general compile error",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC007_pwm_dimmer",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC008_uart_tx",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC009_door_lock",
+      "before": "syntax error",
+      "after_sync_fix": "syntax error",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC010_thermostat",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "pass",
+      "passes_after_fix": true
+    },
+    {
+      "task_id": "UC011_sync_fifo",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC012_round_robin_arbiter",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC013_motion_light",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "UC015_gray_counter",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "pass",
+      "passes_after_fix": true
+    }
+  ]
+}
