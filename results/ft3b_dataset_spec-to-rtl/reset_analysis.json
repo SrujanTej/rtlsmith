@@ -1,0 +1,53 @@
+{
+  "counts": {
+    "sync_spec": 38,
+    "async_used": 7,
+    "failed": 7,
+    "fixed": 2,
+    "still_failing": 5
+  },
+  "rows": [
+    {
+      "task_id": "Prob107_fsm1s",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "pass",
+      "passes_after_fix": true
+    },
+    {
+      "task_id": "Prob120_fsm3s",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "pass",
+      "passes_after_fix": true
+    },
+    {
+      "task_id": "Prob133_2014_q3fsm",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "Prob137_fsm_serial",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "Prob138_2012_q2fsm",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "Prob140_fsm_hdlc",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    },
+    {
+      "task_id": "Prob146_fsm_serialdata",
+      "before": "reset issue (likely async vs sync)",
+      "after_sync_fix": "runtime / functional mismatch",
+      "passes_after_fix": false
+    }
+  ]
+}

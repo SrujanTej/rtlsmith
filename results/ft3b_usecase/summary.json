@@ -1,0 +1,75 @@
+{
+  "config": {
+    "bench": "benchmarks/usecase",
+    "backend": "hf",
+    "model": "unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit",
+    "adapter": "SrujanTej/rtlsmith-3b-lora",
+    "n": 1,
+    "temperature": 0.0,
+    "top_p": 0.95,
+    "max_new_tokens": 1536,
+    "repair_rounds": 2,
+    "limit": 0,
+    "tag": "ft3b",
+    "out": "/kaggle/working/rtlsmith/results",
+    "score_only": null
+  },
+  "first_attempt": {
+    "num_problems": 15,
+    "num_scored": 15,
+    "missing_tasks": [],
+    "pass@1": 0.4,
+    "outcomes": {
+      "runtime / functional mismatch": 8,
+      "pass": 6,
+      "syntax error": 1
+    },
+    "compile_rate": 0.9333333333333333,
+    "per_task": {
+      "UC001_car_chime": 1.0,
+      "UC002_seatbelt_reminder": 0.0,
+      "UC003_traffic_light": 0.0,
+      "UC004_vending_machine": 0.0,
+      "UC005_button_debouncer": 0.0,
+      "UC006_parking_counter": 1.0,
+      "UC007_pwm_dimmer": 1.0,
+      "UC008_uart_tx": 0.0,
+      "UC009_door_lock": 0.0,
+      "UC010_thermostat": 1.0,
+      "UC011_sync_fifo": 0.0,
+      "UC012_round_robin_arbiter": 0.0,
+      "UC013_motion_light": 0.0,
+      "UC014_mini_alu": 1.0,
+      "UC015_gray_counter": 1.0
+    }
+  },
+  "after_repair": {
+    "num_problems": 15,
+    "num_scored": 15,
+    "missing_tasks": [],
+    "pass@1": 0.4,
+    "outcomes": {
+      "runtime / functional mismatch": 8,
+      "pass": 6,
+      "syntax error": 1
+    },
+    "compile_rate": 0.9333333333333333,
+    "per_task": {
+      "UC001_car_chime": 1.0,
+      "UC002_seatbelt_reminder": 0.0,
+      "UC003_traffic_light": 0.0,
+      "UC004_vending_machine": 0.0,
+      "UC005_button_debouncer": 0.0,
+      "UC006_parking_counter": 1.0,
+      "UC007_pwm_dimmer": 1.0,
+      "UC008_uart_tx": 0.0,
+      "UC009_door_lock": 0.0,
+      "UC010_thermostat": 1.0,
+      "UC011_sync_fifo": 0.0,
+      "UC012_round_robin_arbiter": 0.0,
+      "UC013_motion_light": 0.0,
+      "UC014_mini_alu": 1.0,
+      "UC015_gray_counter": 1.0
+    }
+  }
+}

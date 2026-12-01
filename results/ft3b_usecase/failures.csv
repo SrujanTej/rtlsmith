@@ -1,0 +1,16 @@
+task_id,sample,bucket,code,detail,reason
+UC001_car_chime,0,pass,.,pass,pass
+UC002_seatbelt_reminder,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC003_traffic_light,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC004_vending_machine,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC005_button_debouncer,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC006_parking_counter,0,pass,.,pass,pass
+UC007_pwm_dimmer,0,pass,.,pass,pass
+UC008_uart_tx,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC009_door_lock,0,syntax error,S,syntax error,syntax error
+UC010_thermostat,0,pass,.,pass,pass
+UC011_sync_fifo,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC012_round_robin_arbiter,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC013_motion_light,0,functional,R,runtime / functional mismatch,runtime / functional mismatch
+UC014_mini_alu,0,pass,.,pass,pass
+UC015_gray_counter,0,pass,.,pass,pass

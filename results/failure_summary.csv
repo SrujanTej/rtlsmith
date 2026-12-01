@@ -1,3 +1,5 @@
 run,n,pass,syntax error,other compile error,functional
 base3b_dataset_spec-to-rtl,156,28,12,32,84
 base3b_usecase,15,1,2,1,11
+ft3b_dataset_spec-to-rtl,156,67,2,5,82
+ft3b_usecase,15,6,1,0,8
