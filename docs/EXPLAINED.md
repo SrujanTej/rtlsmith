@@ -8,10 +8,27 @@ own words, you can defend the project.
 ## 1. The project in five sentences
 
 1. Large language models can write Python well, but they are weak at Verilog because there is much less Verilog on the internet.
-2. I took a small open code model (Qwen2.5-Coder, 3B and 7B) and fine-tuned it on about 50k public examples of *specification → Verilog code*.
+2. I took a small open code model (Qwen2.5-Coder-3B) and fine-tuned it on 74,030 public examples of *specification → Verilog code*.
 3. Before training, I cleaned that data: I kept only code that actually compiles, removed duplicates, and removed anything copied from the benchmarks (otherwise the scores would be fake).
 4. I don't judge the output by how similar the text looks. I **simulate** it with a testbench and check that the circuit behaves correctly, on NVIDIA's VerilogEval benchmark and on UseCaseBench, 15 real-world problems written for this project.
 5. At inference time, if the code doesn't compile, the compiler's error messages go back to the model and it tries again (self-repair).
+
+---
+
+## What I found (results)
+
+| | VerilogEval (156) | | UseCaseBench (15) | |
+|---|---|---|---|---|
+| | Base 3B | Fine-tuned 3B | Base 3B | Fine-tuned 3B |
+| Passes (pass@1) | 17.9% | **42.9%** | 1 / 15 | **6 / 15** |
+| Compiles | 71.8% | **95.5%** | 80.0% | **93.3%** |
+| Async reset where sync was asked | 26 of 38 | 7 of 38 | 13 of 13 | 0 of 13 |
+| Share of attempts failing on logic | 54% | 53% | 73% | 53% |
+
+How to explain it in one breath:
+1. **Fine-tuning works:** correctness more than doubled, and almost everything compiles now.
+2. **The base model ignored a requirement in the spec** (synchronous reset) and the fine-tuned model follows it. But fixing *only* the reset in the base model's failures rescued just 3 + 2 designs; most had other logic bugs too. So "reset issue" was a symptom, not the main cause.
+3. **What's left is logic, not syntax.** More than half of attempts still fail on behaviour, and compiler repair adds nothing anymore, because a compiler can't see wrong behaviour. That is exactly why my research plan proposes simulation feedback and a failure taxonomy.
 
 ---
 
@@ -23,8 +40,8 @@ own words, you can defend the project.
 | **QLoRA** instead of full fine-tuning | Full fine-tuning a 7B model needs ~100+ GB of GPU memory. QLoRA loads the model in 4-bit (~5 GB) and trains only small adapter matrices (~1% of the parameters), so it runs on a free T4. |
 | **Icarus Verilog (iverilog)** | Free, open-source simulator, and it is what VerilogEval uses, so my numbers are comparable to published ones. |
 | **Simulation instead of BLEU/word overlap** | Two pieces of code can look very different and both be correct, or look almost identical and one be wrong (`<` vs `<=`). Only running the circuit tells you. My old team project used word overlap; this is the main thing I fixed. |
-| **Compile filter on training data** | Only ~56% of RTLCoder's samples compile on their own. Training on broken code teaches broken code. |
-| **Decontamination** | Public datasets contain text copied from HDLBits, the website VerilogEval's problems come from. If the model trained on the test questions, a high score would mean nothing. I removed 340 such samples from RTLCoder alone. |
+| **Compile filter on training data** | Only 58% of RTLCoder's and 62% of OpenRTLSet's samples compile on their own (OriGen: 98%, its authors already filtered it). Training on broken code teaches broken code. |
+| **Decontamination** | Public datasets contain text copied from HDLBits, the website VerilogEval's problems come from. If the model trained on the test questions, a high score would mean nothing. I removed 525 such samples across the three datasets (340 from RTLCoder alone). |
 | **My own benchmark (UseCaseBench)** | VerilogEval asks textbook questions. I wanted to test the actual goal: requirements written the way an engineer describes a product ("beep if the driver hasn't buckled up"). |
 | **Repair uses only compiler errors** | If I gave the model the testbench result, I would be leaking the answer. Compiler errors only describe the model's own code, so the repaired score is still fair. |
 
@@ -62,9 +79,13 @@ Load → clean → dedup → compile filter → decontaminate → save. Explaine
 - `train.py`: QLoRA training with Unsloth, with automatic resume from the Hugging Face Hub.
 - `run_eval.py`: generate + score a model on a benchmark.
 - `compare.py`: prints the results table.
+- `failure_report.py`: counts failure categories (syntax error, functional mismatch, …) for every run.
+- `reset_analysis.py`: for designs that use an asynchronous reset when the spec asks for a synchronous one, changes only the reset style and re-tests, to see whether the reset was the only bug.
 - `export_gguf.py`: converts the model to a 4-bit file for running on a laptop.
 
-**`notebooks/`**: Kaggle notebooks 1 (data), 2 (train), 3 (evaluate).
+**`notebooks/`**: Kaggle notebooks 0 (baseline of the untrained model), 1 (data), 2 (train), 3 (evaluate).
+
+**`results/`**: every run's generated code, scores, failure breakdown and reset analysis. Anyone can re-score them with `scripts/run_eval.py --score-only`.
 
 **`app/app.py`**: Gradio web demo: type a requirement, get Verilog, see whether it compiles.
 
@@ -82,7 +103,7 @@ Load → clean → dedup → compile filter → decontaminate → save. Explaine
 
 **Chat template.** Qwen expects text like `<|im_start|>user\n...<|im_end|>`. `apply_chat_template` converts my message lists into that exact format.
 
-**Hyperparameters I chose.** Learning rate 2e-4 (standard for LoRA), cosine schedule with 3% warmup, effective batch 16 (2 per step × 8 gradient-accumulation steps, because only 2 fit in memory), 1 epoch (more epochs on this much data tends to overfit), max length 2048 tokens.
+**Hyperparameters I chose.** Learning rate 2e-4 (standard for LoRA), cosine schedule with 3% warmup, 1 epoch (more epochs on this much data tends to overfit), max length 2048 tokens. Unsloth **packs** several short examples into each 2,048-token row (74,030 examples became 26,698 rows), so each step uses 2 rows × 3 gradient-accumulation steps, about 16 examples per step: 4,450 steps in total, about 20 GPU-hours on a T4.
 
 **Checkpoint resume.** Every 100 steps the trainer saves the adapter, optimizer state, learning-rate scheduler and step count, and uploads them to the Hub. On restart, `resume_from_checkpoint` reloads all of it, so training continues exactly where it stopped. That's how a 15-hour run fits into 12-hour Kaggle sessions.
 
@@ -119,7 +140,7 @@ A: 4 of the 156 problems fail even with NVIDIA's own reference solution in the o
 A: It fixes answers that don't compile (missing semicolon, wrong declaration). It is not cheating because it only sees compiler errors about its own code, never the test results. I report scores with and without repair separately.
 
 **Q: Why LoRA rank 32? Why one epoch?**
-A: Rank 32 is a common middle value: 8–16 can be too small for learning a new language style, and 64+ costs more memory for little gain. One epoch because with ~50k examples, more passes risk overfitting. (Even better answer: show the 3B ablation if you ran it.)
+A: Rank 32 is a common middle value: 8–16 can be too small for learning a new language style, and 64+ costs more memory for little gain. One epoch because with 74k examples, more passes risk overfitting; the validation loss was still falling steadily, so the model was not overfitting. (Even better answer: show the 3B ablation if you ran it.)
 
 **Q: What are the limitations?**
 A: (1) The training data's specs are mostly LLM-written, so some are vague or slightly wrong. (2) Compiling doesn't mean the training code is functionally correct; I check syntax, not behaviour, for training data. (3) Single-module designs only; no multi-file projects. (4) UseCaseBench has 15 problems, which is small.
